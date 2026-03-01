@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Messenger</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 400px;
+            height: 600px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .chat-header {
+            background: #4a90e2;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background: #f9f9f9;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .user {
+            align-self: flex-end;
+            background: #d1e7ff;
+        }
+
+        .bot {
+            align-self: flex-start;
+            background: #e5e5e5;
+        }
+
+        .chat-footer {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .chat-footer button {
+            margin-left: 8px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            background: #4a90e2;
+            color: white;
+            cursor: pointer;
+        }
+
+        .chat-footer button:hover {
+            background: #357abd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">AI Messenger 🤖</div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="message bot">Hello! I'm your AI assistant 😎</div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        let input = document.getElementById("userInput");
+        let message = input.value.trim();
+        if (message === "") return;
+
+        let chatBody = document.getElementById("chatBody");
+
+        // User Message
+        let userMsg = document.createElement("div");
+        userMsg.className = "message user";
+        userMsg.textContent = message;
+        chatBody.appendChild(userMsg);
+
+        input.value = "";
+
+        // AI Reply after 1 sec
+        setTimeout(() => {
+            let botMsg = document.createElement("div");
+            botMsg.className = "message bot";
+            botMsg.textContent = getAIResponse(message);
+            chatBody.appendChild(botMsg);
+
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }, 1000);
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getAIResponse(userMessage) {
+        userMessage = userMessage.toLowerCase();
+
+        if (userMessage.includes("hello") || userMessage.includes("hi")) {
+            return "Hello Swaraj 👋 How can I help you?";
+        } else if (userMessage.includes("how are you")) {
+            return "I'm just code, but I'm feeling awesome 😎🔥";
+        } else if (userMessage.includes("project")) {
+            return "Are you working on MERN stack project? 🚀";
+        } else {
+            return "That's interesting! Tell me more 😄";
+        }
+    }
+</script>
+
+</body>
+</html>
